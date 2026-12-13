@@ -1,0 +1,8 @@
+﻿澄清编号,问题描述,涉及字段或文档,已尝试的验证方式,业务方回复,收到日期,处理结果
+CQ-001,pay_amount是否含运费和税费,orders.pay_amount,核对金额勾稽；源表无运费和税额字段，无法用数据反证,待业务方确认,,待确认
+CQ-002,cost_amount为空的1327行应补值还是允许为空,orders.cost_amount,统计缺失并检查成本勾稽；非空行均与quantity×cost_price一致,待财务确认,,保留空值并计入完整性
+CQ-003,未来日期195条是预录单还是错误,orders.order_date / created_at,以2026-12-01为基准筛选并回查样例,待运营确认,,保留并单列及时性问题
+CQ-004,订单unit_price与商品标准价不一致是否正常,orders.unit_price / products.unit_price,全表比对发现25481条不一致，可能为成交时点价,待业务确认,,不直接判为错误
+CQ-005,已取消订单但仍有无pay_amount>0的业务含义,orders.order_status / pay_amount,统计已取消1252条付款记录,待财务确认,,列入状态一致性观察
+CQ-006,prefer_channel缺失898条是否需要强制必填,customers_v2.prefer_channel,检查非空值均在四值枚举内,待CRM负责人确认,,v2计入完整性问题
+CQ-007,退款表15条无法关联订单行如何回补,refunds.order_id / line_no,联合主键回查并输出问题编号,待交易系统负责人确认,,保留并计入参照完整性

@@ -1,0 +1,13 @@
+﻿序号,表名,字段名,业务含义假设,支持样本行号,样本值,验证方式,状态
+1,orders,order_id,订单号；同一订单可拆成多行,2,O202615292,与line_no组合后定位；全表18000个不同订单,已核验
+2,orders,line_no,订单行号,2,1,与order_no组成复合键；存在250组重复,已核验
+3,orders,order_date,下单日期；文本多格式,15265,28/07/2026,解析为2026-07-28；全表5种写法,已核验
+4,orders,customer_id,客户编号；可空且应参照客户表,51,,联合R02/R04检查,已核验
+5,orders,product_id,商品编号；应参照商品表,145,P9999,主表无P9999，判为孤儿,已核验
+6,orders,quantity,购买数量；单位件,2,3,与金额勾稽；均为正整数,已核验
+7,orders,unit_price,成交单价；不一定等于商品标准价,2,219.10,与products.unit_price比对；差异需业务确认,待确认
+8,orders,discount_rate,折扣率；0.10表示九折,2,0.16,用quantity×unit_price×(1-rate)勾稽,已核验
+9,orders,pay_amount,订单行实付金额,79,2078.87,期望2496.68，差异-417.81,已核验
+10,orders,cost_amount,订单行成本；可空,16453,,quantity×products.cost_price可复算,已核验
+11,orders,channel,销售渠道；原始写法不统一,2,线上,value_counts共7种原始写法,已核验
+12,orders,created_at,记录创建时间；应不早于下单时间,5200,2025-05-03 16:27:00,与order_date=2025-05-05比较，样本存在倒挂,已核验
